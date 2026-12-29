@@ -1,17 +1,8 @@
 terraform {
-  required_version = ">= 1.15"
-
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
-  }
-
   backend "s3" {
-    bucket       = "terraform-state-aaronmcd"
-    key          = "actions/state"
-    region       = "us-east-2"
+    bucket       = "seir-wk11-terraform-state-2026"
+    key          = "wk11/run02/terraform.tfstate"
+    region       = "eu-west-1"
     use_lockfile = true
     encrypt      = true
   }
@@ -25,7 +16,6 @@ provider "aws" {
 # Create a VPC
 resource "aws_vpc" "example" {
   cidr_block = "10.0.0.0/16"
-
   tags = {
     "Name" = "tf-actions-vpc"
   }
