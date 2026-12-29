@@ -1,5 +1,3 @@
-
-cat > .github/workflows/terraform-apply.yml <<'EOF'
 name: Deploy Infrastructure with Terraform
 
 on:
@@ -83,4 +81,3 @@ jobs:
 
       - name: Terraform Apply
         run: terraform apply -input=false -no-color tfplan
-EOF
